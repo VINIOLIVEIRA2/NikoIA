@@ -1,8 +1,17 @@
 
+import os
 import streamlit as st
 from openai import OpenAI
 
-modelo = OpenAI(api_key="COLOQUE_SUA_API_KEY_AQUI")
+
+
+modelo = OpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1",
+)
+
+st.title("NikoIA")
+
 
 # session_state = memoria do streamlit
 if not "lista_mensagens" in st.session_state:
@@ -29,7 +38,8 @@ if mensagem_usuario:
     # resposta da IA
     resposta_modelo = modelo.chat.completions.create(
         messages=st.session_state["lista_mensagens"],
-        model="gpt-4o"
+        model="gpt-4o",
+        max_tokens=2000,
     )
     
     resposta_ia = resposta_modelo.choices[0].message.content
