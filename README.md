@@ -1,6 +1,6 @@
 ## ChatBotIA
 
-Chatbot em Streamlit usando OpenRouter com o SDK `openai`.
+Chatbot com IA em Streamlit usando OpenRouter com o SDK `openai`.
 
 ### Requisitos
 - Python 3.10+
