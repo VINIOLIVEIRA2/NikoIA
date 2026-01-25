@@ -5,8 +5,13 @@ from openai import OpenAI
 
 
 
+api_key = os.getenv("OPENROUTER_API_KEY") or st.secrets.get("OPENROUTER_API_KEY")
+if not api_key:
+    st.error("Defina OPENROUTER_API_KEY nas variáveis de ambiente ou em .streamlit/secrets.toml.")
+    st.stop()
+
 modelo = OpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
+    api_key=api_key,
     base_url="https://openrouter.ai/api/v1",
 )
 
